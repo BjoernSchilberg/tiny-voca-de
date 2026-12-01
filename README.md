@@ -35,6 +35,18 @@ tiny-voca-speak --checkpoint weights/tiny-voca-de.pt --voice DE-F \
   --text "Alles klar, ich mache die Schrift etwas größer. Gefällt dir das so?" --output hallo.wav
 ```
 
+> [!TIP]
+> **CPU only?** On Linux, plain `pip install` pulls the CUDA build of PyTorch with several GB of `nvidia-*`
+> packages, which the model does not need. pip unpacks them in `/tmp`, so a small `/tmp` ends in "No space left
+> on device". Install the CPU build of PyTorch first, and point `TMPDIR` at a disk with room if `/tmp` is small:
+>
+> ```bash
+> python -m venv venv && . venv/bin/activate
+> export TMPDIR="$HOME/pip-tmp" && mkdir -p "$TMPDIR"   # only if /tmp is small
+> pip install torch --index-url https://download.pytorch.org/whl/cpu
+> pip install -e .
+> ```
+
 You can paste text of any length; it is read sentence by sentence. Numbers, dates, times, units and common
 abbreviations are spelled out first, so "Am 3. Mai um 18:30 Uhr" becomes "Am dritten Mai um achtzehn Uhr
 dreißig".
