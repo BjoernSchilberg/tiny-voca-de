@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="132" viewBox="0 0 864 132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="864" height="132" fill="#1a1a19" rx="8"/>
+<text x="16" y="26" fill="#f0efec" font-size="13" font-weight="600" text-anchor="start">Training: 104,333 steps</text>
+<text x="16" y="44" fill="#8f8e88" font-size="11" font-weight="400" text-anchor="start">one model, two stages; the second replaced the voices and the way they speak</text>
+<rect x="16.0" y="58" width="646.6" height="16" fill="#6b6a65" rx="3"/>
+<text x="16" y="94" fill="#f0efec" font-size="12" font-weight="600" text-anchor="start">Stage 1: recorded speech, 81,333 steps</text>
+<text x="16" y="112" fill="#c3c2b7" font-size="11" font-weight="400" text-anchor="start">22.2 h, Thorsten-Voice and HUI audiobooks, from random weights</text>
+<rect x="664.6" y="58" width="183.4" height="16" fill="#d95926" rx="3"/>
+<text x="848.0" y="94" fill="#f0efec" font-size="12" font-weight="600" text-anchor="end">Stage 2: conversation, 23,000 steps</text>
+<text x="848.0" y="112" fill="#c3c2b7" font-size="11" font-weight="400" text-anchor="end">7.9 h, designed voices, 1,692 conversational lines and 2,799 other sentences</text>
+</svg>

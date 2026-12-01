@@ -1,0 +1,5 @@
+1: Mach ich, ich vergrößere die Überschrift.
+2: Fertig. Die Headline ist jetzt größer und steht auf zwei Zeilen. Soll sie auch fetter werden?
+3: Hm, das hat nicht geklappt, die Datei ist gerade gesperrt.
+4: Oh, das sieht richtig gut aus! Ich würd nur das Blau ein bisschen ruhiger machen, was meinst du?
+5: Moment, ich schau kurz nach. Ah, da ist es ja.

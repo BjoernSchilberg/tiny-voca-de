@@ -1,0 +1,10 @@
+{
+  "name": "tiny-voca-de",
+  "private": true,
+  "type": "module",
+  "description": "German text front end: eSpeak NG (WebAssembly) for tools/espeak-de.mjs",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "espeak-ng": "1.0.2"
+  }
+}

@@ -1,3 +1,4 @@
+# Changed for tiny-voca-de: the German front end (TINY_VOCA_FRONTEND=de, the default here). Original: tiny-voca by n4ze3m (Apache-2.0).
 """English front end: text -> phoneme tokens with a stress feature.
 
 The same code runs during annotation, training-set preparation and inference,
@@ -41,9 +42,9 @@ import unicodedata
 FRONTEND_VERSION = 3
 ESPEAK_VOICE = "en-us"
 SEPARATOR = "_"
-FRONTENDS = ("espeak", "own")
+FRONTENDS = ("espeak", "own", "de")
 FRONTEND_VARIABLE = "TINY_VOCA_FRONTEND"
-_frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
+_frontend = os.environ.get(FRONTEND_VARIABLE, "de")   # tiny-voca-de: German by default
 if _frontend not in FRONTENDS:
     raise ValueError(f"{FRONTEND_VARIABLE} must be one of {FRONTENDS}, not {_frontend!r}")
 
@@ -80,6 +81,22 @@ _QUOTES = str.maketrans({"‘": "'", "’": "'", "‚": "'", "‛": "'", "`": "'
                          "“": '"', "”": '"', "„": '"', "‟": '"', "«": '"', "»": '"',
                          "–": "—", "―": "—", "[": "(", "{": "(", "]": ")", "}": ")"})
 _PUNCTUATION_CHARS = frozenset(PUNCTUATION)
+
+# German (TINY_VOCA_FRONTEND=de): a separate inventory from text_de / de_symbols.json.
+# Chosen at import time only, because every module copies these tables on import.
+if _frontend == "de":
+    from . import text_de as _de
+    _inventory = _de.inventory() or {"consonants": [], "vowels": [], "voiceless": [], "fallback": {}}
+    CONSONANTS, VOWELS = tuple(_inventory["consonants"]), tuple(_inventory["vowels"])
+    PHONES = CONSONANTS + VOWELS
+    SYMBOLS = SPECIALS + PUNCTUATION + PHONES
+    SYMBOL_TO_ID = {symbol: index for index, symbol in enumerate(SYMBOLS)}
+    PHONE_SET = frozenset(PHONES)
+    PHONE_IDS = frozenset(SYMBOL_TO_ID[p] for p in PHONES) | {SYMBOL_TO_ID[UNK]}
+    VOICELESS = frozenset(_inventory["voiceless"])
+    VOWEL_SET = frozenset(VOWELS)
+    FALLBACK = {key: tuple(value) for key, value in _inventory["fallback"].items()}
+    ESPEAK_VOICE = "de"
 ABBREVIATIONS = {"mr", "mrs", "ms", "dr", "prof", "st", "jr", "sr", "vs", "etc"}
 _LANGUAGE_TAG = re.compile(r"\((?:_?[a-z0-9]_?){2,3}(?:-(?:_?[a-z0-9]_?)+)*\)")
 
@@ -108,6 +125,10 @@ def set_frontend(name):
     """Select the phonemizer for this process. Tokens of the two front ends
     must not be mixed: annotations and checkpoints record which one made them."""
     global _frontend
+    if (name == "de") != (_frontend == "de"):
+        if name == _frontend:
+            return
+        raise ValueError("the German front end has its own symbol table: select it with TINY_VOCA_FRONTEND=de before import")
     if name not in FRONTENDS:
         raise ValueError(f"front end must be one of {FRONTENDS}, not {name!r}")
     _frontend = name
@@ -124,6 +145,10 @@ def _dizione():
 
 
 def frontend_identity():
+    if _frontend == "de":
+        return {"frontend_version": "de-1", "phonemizer": _de.ESPEAK_BUILD, "flags": _de.ESPEAK_FLAGS,
+                "normalizer_version": _de.NORMALIZER_VERSION, "voice": "de", "separator": SEPARATOR,
+                "symbols": list(SYMBOLS), "fallback": {key: list(value) for key, value in sorted(FALLBACK.items())}}
     if _frontend == "own":
         phonemizer = _dizione()
         return {"frontend_version": phonemizer.VERSION, "phonemizer": "dizione", "symbols": list(SYMBOLS)}
@@ -136,6 +161,8 @@ def frontend_runtime():
     tokens: the eSpeak version, or the fingerprint of the phonemizer build."""
     if _frontend == "own":
         return {"phonemizer": _dizione().identity()["fingerprint"]}
+    if _frontend == "de":
+        return {"espeak_version": _de.espeak_version()}
     return {"espeak_version": espeak_version()}
 
 
@@ -195,6 +222,8 @@ def espeak_words(piece):
     The input must end with a newline: eSpeak NG 1.51 silently drops the last
     character of unterminated standard input.
     """
+    if _frontend == "de":
+        return parse_espeak(_de.espeak_ipa(piece))
     result = subprocess.run(
         [espeak_executable(), "-q", "--ipa", "--sep=" + SEPARATOR, "-v", ESPEAK_VOICE, "--stdin"],
         input=piece.rstrip("\n") + "\n", text=True, capture_output=True, check=True, timeout=30)
@@ -272,6 +301,11 @@ def phonemize(text):
     if _frontend == "own":
         return tokenize(_dizione().pieces(text))
     pieces = []
+    if _frontend == "de":
+        text = _de.normalize_de(normalize_text(text))
+        parts = list(chunks(normalize_text(text)))
+        ipas = iter(_de.espeak_ipa_many([piece for punctuation, piece in parts if not punctuation]))
+        return tokenize([(True, piece) if punctuation else (False, parse_espeak(next(ipas))) for punctuation, piece in parts])
     for punctuation, piece in chunks(normalize_text(text)):
         pieces.append((True, piece) if punctuation else (False, espeak_words(piece)))
     return tokenize(pieces)

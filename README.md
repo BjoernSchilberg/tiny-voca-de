@@ -1,146 +1,252 @@
-# tiny-voca
+# tiny-voca-de
 
-tiny-voca is a small English text-to-speech model. It has two voices, 4.5M
-parameters, and runs on a CPU or in the browser.
+**A German text-to-speech model that fits in 20 MB and speaks 270 times faster than real time on a CPU.**
 
-[Demo](https://tiny-voca.n4ze3m.com) · [Weights](https://huggingface.co/n4ze3m/tiny-voca) · [Dataset](https://huggingface.co/datasets/n4ze3m/tiny-voca)
+Two voices, 4.5 million parameters, no GPU and no cloud. It was trained on conversation, so it sounds like
+someone talking to you and not like an audiobook.
 
-## Features
+Ein deutsches Text-to-Speech-Modell in 20 MB, auf der CPU 270-mal schneller als Echtzeit, ohne Grafikkarte und ohne
+Cloud. Es klingt, als würde jemand mit dir reden.
 
-- **Small**: 4,537,291 parameters, 18 MB, waveform generator included.
-- **Fast**: about 70x real time on four CPU threads.
-- **Two voices**: F2 (female) and M2 (male), American English, 24 kHz.
-- **Runs anywhere**: PyTorch, ONNX Runtime, and ONNX Runtime Web.
-- **Open**: code, weights, training recipe and dataset. Trained from scratch.
+[![Piper vs tiny-voca-de: the same sentences, none of them in training](docs/img/demo.png)](https://github.com/marselnenaj/tiny-voca-de/releases/download/v0.1.0/demo-piper-vs-tiny-voca-de.mp4)
 
-## Install
+Listen: [comparison video](https://github.com/marselnenaj/tiny-voca-de/releases/download/v0.1.0/demo-piper-vs-tiny-voca-de.mp4)
+(Piper medium first, then tiny-voca-de) ·
+[`DE-F` sample](https://github.com/marselnenaj/tiny-voca-de/releases/download/v0.1.0/sample-DE-F.wav) ·
+[`DE-M` sample](https://github.com/marselnenaj/tiny-voca-de/releases/download/v0.1.0/sample-DE-M.wav)
+
+| | tiny-voca-de | Piper medium |
+|---|---|---|
+| Size | **20 MB for both voices** | 63 MB per voice |
+| Text to audio, 4 CPU threads | **270x real time** | 58x |
+| Text to audio, 1 CPU core | **124x real time** | 20x |
+| Parameters | **4.5 million** | about 16 million (from its file size) |
+| Word errors (Whisper, unseen sentences) | **5.4 %** | 8.5 to 10.8 % |
+
+## Quick start
 
 ```bash
-git clone https://github.com/n4ze3m/tiny-voca.git
-cd tiny-voca
-pip install -e ".[own]"
-hf download n4ze3m/tiny-voca --local-dir weights
-export DIZIONE_DATA=weights/phonemizer
+git clone https://github.com/marselnenaj/tiny-voca-de.git
+cd tiny-voca-de
+pip install -e .
+gh release download v0.1.0 --dir weights --pattern 'tiny-voca-de.*'   # or get the files from the Releases page
+
+tiny-voca-speak --checkpoint weights/tiny-voca-de.pt --voice DE-F \
+  --text "Alles klar, ich mache die Schrift etwas größer. Gefällt dir das so?" --output hallo.wav
 ```
 
-## Usage
+You can paste text of any length; it is read sentence by sentence. Numbers, dates, times, units and common
+abbreviations are spelled out first, so "Am 3. Mai um 18:30 Uhr" becomes "Am dritten Mai um achtzehn Uhr
+dreißig".
+
+## How it compares
+
+Every model read the same 30 sentences, none of which were in tiny-voca-de's training, on one desktop CPU with
+ONNX Runtime 1.32. Speed is seconds of audio per second of compute, from the text string to the finished
+waveform. Whisper small (German) then transcribed every clip to count the word errors.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/compare-dark.svg">
+  <img alt="tiny-voca-de compared with apptor-tiny-tts and Piper medium: speed on 4 threads and 1 core, model files, word errors" src="docs/img/compare-light.svg" width="864">
+</picture>
+
+The chart averages each model's two voices. Here is every voice on its own, with the speed of the model alone
+(phonemes prepared beforehand) as an extra column:
+
+| Model | Model files | Voices | Word errors | Text to audio, 4 threads | Model only, 4 threads | Text to audio, 1 core |
+|---|---|---|---|---|---|---|
+| **tiny-voca-de** `DE-F` | 19.5 MB | 2 per file | 5.4 % | **269x** | **280x** | **124x** |
+| **tiny-voca-de** `DE-M` | | | 5.4 % | **270x** | **276x** | **124x** |
+| [apptor-tiny-tts](https://huggingface.co/apptor/apptor-tiny-tts) `F2`, with Vocos | 50.5 MB | 2 per file | 7.4 % | 108x | 109x | 47x |
+| apptor-tiny-tts `M2`, with Vocos | | | 5.7 % | 108x | 109x | 48x |
+| apptor-tiny-tts `F2`, without Vocos | 33.8 MB | | 7.1 % | 173x | 178x | 89x |
+| apptor-tiny-tts `M2`, without Vocos | | | 4.5 % | 178x | 181x | 91x |
+| [Piper](https://github.com/OHF-Voice/piper1-gpl) `de_DE-thorsten-medium` | 63.2 MB | 1 per file | 8.5 % | 58x | 58x | 20x |
+| Piper `de_DE-kerstin-medium` | 63.2 MB | 1 per file | 10.8 % | 59x | 59x | 21x |
+
+A typical sentence takes tiny-voca-de about 14 ms. A few things to keep in mind when you read this:
+
+- The test sentences are conversational, which is what tiny-voca-de was trained for. None of the models had seen
+  them before.
+- Whisper makes mistakes of its own. Take the word errors as "almost every word comes through" and treat a
+  difference of one or two points as noise. They also say nothing about how natural a voice sounds; the video
+  does.
+- The model files of tiny-voca-de do not include eSpeak NG, which turns text into phonemes and adds about 21 MB
+  through `espeakng-loader` (see [Phonemes](#phonemes)). apptor's figure includes its own letter-to-sound model
+  and, if used, the Vocos filter. Piper's figure is one voice and leaves out its bundled eSpeak NG.
+
+[`scripts/compare_de.py`](scripts/compare_de.py) reproduces the numbers (`--threads 1` for one core), and
+[`scripts/readme_charts.py`](scripts/readme_charts.py) draws the charts.
+
+## Why it is fast
+
+- **It is small.** 4.5 million parameters. Going by its file size, a Piper medium voice has more than three
+  times as many.
+- **No second network for the sound.** Like tiny-voca, it builds the waveform the way a voice does, from pitch,
+  noise and a learned filter, instead of running a neural vocoder after the model.
+- **A graph shaped for the CPU.** The ONNX export runs one sentence without padding or masks, makes every linear
+  layer a single matrix product and writes the Fourier transforms as matrix products too
+  ([`src/tiny_voca/export.py`](src/tiny_voca/export.py)). [`scripts/check_onnx_de.py`](scripts/check_onnx_de.py)
+  checks that its output matches the PyTorch model.
+- **Phonemes without a detour.** eSpeak NG stays loaded as a library and needs about 0.05 ms per phrase. As
+  WebAssembly in a separate Node.js process it needed about 20 ms per phrase and held text to audio at 55x.
+
+## Why it exists
+
+I came across [tiny-voca](https://github.com/n4ze3m/tiny-voca) by n4ze3m, an English model with only
+4.5 million parameters, and was surprised how natural something that small can sound. I wanted the same in
+German. The local German voices I knew all sound a little as if they were reading from a book, and I wanted one
+you can actually talk with. I need it for the voice calls in Bogen.
+
+## How it was made
+
+1. **German from scratch.** I replaced tiny-voca's English phoneme table with a German one (eSpeak NG `de`,
+   45 phones) and trained the model from random weights on 22.2 hours of recorded German speech:
+   [Thorsten-Voice](https://huggingface.co/datasets/Thorsten-Voice/TV-44kHz-Full) TV-2022.10-Neutral and the
+   [HUI-Audio-Corpus-German](https://github.com/iisys-hof/HUI-Audio-Corpus-German) speaker Hokuspokus, both CC0.
+   After 81,333 steps every word was clear, but the model sounded exactly like its data: read aloud.
+2. **Two designed voices.** With [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) 1.7B VoiceDesign I described
+   voices by their qualities only (age range, timbre, manner of speaking) and kept one take per voice out of many
+   as a reference clip ([`voice-design/references/`](voice-design/references)). Neither voice belongs to a
+   real person.
+3. **Conversational data.** 4,491 sentences ([`voice-design/build_texts.py`](voice-design/build_texts.py)):
+   1,692 conversational lines written for this project (questions back, short answers, apologies, times, amounts,
+   now and then a laugh, all in the informal "du" form) and 2,799 sentences from the Thorsten-Voice and HUI texts
+   for a broad mix of German words. Qwen3-TTS 1.7B Base spoke each one in both voices, and Whisper checked every
+   clip. 7.9 hours of it went into training.
+4. **Fine-tune.** 23,000 more steps on that set, with `DE-F` and `DE-M` taking over the two speaker slots.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/training-dark.svg">
+  <img alt="Training: 81,333 steps on 22.2 hours of recorded speech, then 23,000 steps on 7.9 hours of conversational speech" src="docs/img/training-light.svg" width="864">
+</picture>
+
+Sources, licences and every processing step are in [docs/data-de.md](docs/data-de.md).
+
+## Use it
+
+### Command line
 
 ```bash
-python -m tiny_voca.infer \
-  --checkpoint weights/tiny-voca.pt \
-  --voice F2 \
-  --text "Hello! This is tiny voca." \
-  --output hello.wav
+tiny-voca-speak --checkpoint weights/tiny-voca-de.pt --voice DE-M --text-file brief.txt --output brief.wav
 ```
 
 | Option | Default | Meaning |
 |---|---|---|
-| `--text-file` | | Read the text from a file instead of `--text` |
-| `--voice` | `F2` | `F2` or `M2` |
+| `--text` / `--text-file` | | The text, or a UTF-8 file with it |
+| `--voice` | `DE-F` | `DE-F` or `DE-M` |
 | `--speed` | 1.0 | Speaking rate |
-| `--pitch-shift` | 0 | Raise or lower the pitch |
-| `--pitch-range` | 1.0 | More or less pitch movement |
+| `--pitch-shift` | 0 | Added to log F0 (0.058 is about one semitone) |
+| `--pitch-range` | 1.0 | Scales the pitch movement |
 
-Long text is fine. It is read one sentence at a time and the audio is joined.
-A text that ends without a mark gets a full stop, so the last word does not
-break off. A sentence with nothing to read, such as one in another script, is
-skipped. The output never peaks above 0.99, so it does not clip as a 16-bit
-WAV. In Python, `tiny_voca.infer.speak_text` does the same.
+### Python
 
-## ONNX
+```python
+from tiny_voca.infer import load_model, speak_text
 
-```bash
-python -m tiny_voca.export --checkpoint weights/tiny-voca.pt --output tiny-voca.onnx
+model = load_model("weights/tiny-voca-de.pt")
+audio, spoken = speak_text(model, "Moment, ich schau kurz nach.", "DE-M")   # 24 kHz float tensor
 ```
 
-A ready file is in the weights repository as `onnx/model.onnx`. The
-[model card](https://huggingface.co/n4ze3m/tiny-voca) shows how to call it.
+### ONNX
 
-## Web demo
+The release also has `tiny-voca-de.onnx` and `tiny-voca-de.json`; `pip install -e '.[onnx]'` adds ONNX Runtime.
 
-The [demo](https://tiny-voca.n4ze3m.com) runs the model in the browser. It
-plays each sentence as soon as it is made, and keeps the whole clip in the
-player. Its source is in `web/`.
+```python
+import json
+import numpy as np
+import onnxruntime as ort
+import soundfile as sf
+from tiny_voca.text import phonemize
 
-```bash
-cd web
-bash fetch_assets.sh /path/to/dizione
-npx wrangler dev
+meta = json.load(open("weights/tiny-voca-de.json"))
+session = ort.InferenceSession("weights/tiny-voca-de.onnx", providers=["CPUExecutionProvider"])
+phones = phonemize("Moment, ich schau kurz nach.")
+one = lambda value: np.array([value], np.float32)
+audio = session.run(["audio"], {
+    "tokens": np.array([phones.ids], np.int64), "stress": np.array([phones.stress], np.int64),
+    "voice": np.array([meta["voices"].index("DE-F")], np.int64),
+    "speed": one(1.0), "pitch_shift": one(0.0), "pitch_range": one(1.0)})[0][0]
+sf.write("moment.wav", audio, meta["sample_rate"])
 ```
 
-## Training
+One call reads one sentence of up to 512 phonemes (`max_tokens`), so split longer text first, as `speak_text`
+does. To export the checkpoint yourself, run `python -m tiny_voca.export --checkpoint weights/tiny-voca-de.pt
+--output tiny-voca-de.onnx`. Adding `--int8 acoustic` stores the acoustic layers with 8-bit weights. The file
+gets smaller and about 20 % faster, but the timbre changes slightly, so listen before you use it.
+
+### Phonemes
+
+The model reads eSpeak NG phonemes. By default they come from the eSpeak NG library in the
+[`espeakng-loader`](https://pypi.org/project/espeakng-loader/) package, which runs inside the Python process at
+about 0.05 ms per phrase.
+
+The model itself was trained on the eSpeak NG WebAssembly build from npm, and `TINY_VOCA_ESPEAK=wasm` selects it
+(it needs Node.js 20+ and `npm install`). On the training text both give the same phonemes for 98.6 % of the
+phrases; the rest are small stress and dictionary differences of the newer library. With the WebAssembly build
+the word errors are 5.1 % (`DE-F`) and 6.0 % (`DE-M`), but text to audio drops to about 55x, because each
+phrase takes about 20 ms.
+
+Licence note: eSpeak NG is GPL-3.0. By default its library is loaded into the Python process from
+`espeakng-loader`, a dependency of this package. If eSpeak NG has to stay a separate program for you, use
+`TINY_VOCA_ESPEAK=wasm`. Then it runs in Node.js, and only text goes in and phonemes come out.
+
+## Train it yourself
 
 ```bash
-export TINY_VOCA_FRONTEND=own
-python -m tiny_voca.prepare --inputs data/train-*.parquet --split train --output features
-python -m tiny_voca.annotate --features features --output annotations
-python -m tiny_voca.train --train annotations/train.jsonl --validation annotations/validation.jsonl \
-  --output runs/NAME --steps 104000 --gan-start 8000 --gan-ratio 0.7 --teacher-final 0
-python -m tiny_voca.evaluate --checkpoint runs/NAME/inference.pt --annotations annotations --output eval/NAME
+pip install -e '.[prepare,annotate]'
+npm install                                   # the eSpeak NG build the model was trained on
+export TINY_VOCA_FRONTEND=de TINY_VOCA_ESPEAK=wasm
+python tools/prepare_de.py --config configs/de/prepare.json --output features \
+  --thorsten <TV-2022.10-Neutral parquet dir> --hui <Hokuspokus_Clean.zip>      # stage 1
+# stage 2: --synth data/synth instead of --thorsten/--hui
+python -m tiny_voca.annotate --features features --output annotations --dataset-revision de
+python -m tiny_voca.train --config configs/de/train.json \
+  --train annotations/train.jsonl --validation annotations/validation.jsonl --output runs/de
+# later, on new data:  --init-from runs/de/last.pt --new-data
 ```
 
-The released weights took 7.7 hours on one RTX 4090. More about the model and
-the data is in [docs/model.md](docs/model.md).
+The sentences are in [`voice-design/scripts.jsonl`](voice-design/scripts.jsonl). The recordings need
+Qwen3-TTS (`pip install qwen-tts`) and a GPU: `python voice-design/generate.py --root data/synth`. If it stops,
+run it again; it continues where it left off and exits with code 10 when all clips are done.
 
 ## Tests
 
 ```bash
-PYTHONPATH=src:tests python -m unittest discover -s tests
+TINY_VOCA_FRONTEND=espeak PYTHONPATH=src:tests python -m unittest discover -s tests
 ```
+
+`tests/test_german.py` covers the German text rules and both eSpeak NG back ends. The other tests come from
+tiny-voca and cover the model, training and export.
 
 ## Limits
 
-- English only. Two fixed voices. No voice cloning.
-- The F2 voice sounds younger than intended. A more mature voice is planned.
-- Foreign names and odd spellings are often read wrong.
+- German only. English words get a German pronunciation.
+- Two fixed voices. No voice cloning and no emotion control.
+- The small built-in waveform generator can add a light buzz to some sentences.
 - No streaming yet.
 
-## Community
+## Other German tiny-voca models
 
-Built by other people on top of tiny-voca. I have not tested them.
+- [apptor-tiny-tts](https://huggingface.co/apptor/apptor-tiny-tts) is trained on synthetic speech of read
+  Common Voice sentences and comes with a Vocos filter and its own letter-to-sound model, so it also runs in the
+  browser. There is an [Austrian version](https://huggingface.co/apptor/apptor-tiny-tts-at) too. It is in the
+  comparison above.
+- [Fraunhofer-IEM/tiny-voca-de-en](https://huggingface.co/Fraunhofer-IEM/tiny-voca-de-en) speaks German and
+  English with 4 or 32 designed voices per language. It is not in the comparison because it needs its own text
+  pipeline.
 
-Languages and voices:
+## Licence and credits
 
-- [apptor-tiny-tts](https://huggingface.co/apptor/apptor-tiny-tts): German.
-- [tiny-voca-it](https://github.com/carbogninalberto/tiny-voca-it): Italian.
-- [zerre-tts](https://github.com/erkinemreta1/zerre-tts): Turkish.
-- [fiato](https://huggingface.co/cfahlgren1/fiato): English, with sighs, exhales and gasps.
+Code and weights are Apache-2.0, like tiny-voca ([LICENSE](LICENSE), [NOTICE](NOTICE)). Every tiny-voca file
+that I changed says so in its first line. The original README of tiny-voca is in
+[docs/tiny-voca-README.md](docs/tiny-voca-README.md); the model card, dataset card and the other documents under
+`docs/` without `-de` in their name describe the English model.
 
-Ports and apps:
-
-- [voca](https://github.com/sultson/voca): a rewrite in Rust.
-- [tiny-voca-dashboard](https://github.com/kleenpulse/tiny-voca-dashboard): a local dashboard.
-- [tinyvoca](https://github.com/spurious-cox/tinyvoca): a Mac app.
-
-Same idea, other sounds:
-
-- [tinygroove](https://github.com/totomanov/tinygroove): a drum machine with no samples.
-
-Made something? Open an issue and I will add it.
-
-## Cost
-
-The whole project cost $9.56 of GPU time on one rented RTX 4090. That is the
-dataset, the failed tries and the final training run.
-
-![Cost breakdown](docs/cost.png)
-
-## Support
-
-It cost less than a pizza to make. If you like it, you can buy me one:
-https://ko-fi.com/n4ze3m
-
-## License
-
-Apache-2.0 for code and weights. CC BY 4.0 for the dataset.
-
-## Citation
-
-```bibtex
-@software{nazeem2026tinyvoca,
-  author = {Nazeem, Muhammed},
-  title  = {tiny-voca: a 4.5M-parameter two-voice English text-to-speech model},
-  year   = {2026},
-  url    = {https://huggingface.co/n4ze3m/tiny-voca}
-}
-```
+- [tiny-voca](https://github.com/n4ze3m/tiny-voca) by n4ze3m (Apache-2.0): architecture, training code and recipe.
+- Thorsten-Voice by Thorsten Müller and HUI-Audio-Corpus-German (both CC0): recorded speech for stage 1.
+- Qwen3-TTS 1.7B VoiceDesign and Base (Apache-2.0): voice design and the conversational recordings.
+- eSpeak NG (GPL-3.0): phonemes. It is loaded at run time from `espeakng-loader` or run through Node.js and is
+  not part of this repository or the weights (see the licence note under [Phonemes](#phonemes)).
+- wav2vec2 `facebook/wav2vec2-lv-60-espeak-cv-ft` (Apache-2.0): alignment of the training audio.
+- Whisper small through faster-whisper (MIT): screening and evaluation.

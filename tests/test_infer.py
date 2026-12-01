@@ -1,3 +1,4 @@
+# Changed for tiny-voca-de: the browser demo test removed with the demo. Original: tiny-voca by n4ze3m (Apache-2.0).
 """Reading long text and keeping the audio below full scale.
 
 No phonemizer is needed: the tests put a small one in its place.
@@ -6,12 +7,9 @@ No phonemizer is needed: the tests put a small one in its place.
 import contextlib
 import dataclasses
 import io
-import json
 import math
 from pathlib import Path
 import re
-import shutil
-import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -84,28 +82,6 @@ class SplittingTests(unittest.TestCase):
     def test_a_text_that_ends_without_a_mark_gets_a_full_stop(self):
         for text, expected in self.ENDINGS:
             self.assertEqual(finished(text), expected, text)
-
-    @unittest.skipUnless(shutil.which("node"), "needs node to run the demo's own functions")
-    def test_the_demo_worker_splits_and_ends_text_like_the_package(self):
-        worker = Path(__file__).resolve().parents[1] / "web" / "public" / "worker.js"
-        harness = r"""
-const fs = require("fs");
-const source = fs.readFileSync(process.argv[1], "utf8");
-const take = (pattern) => source.match(pattern)[0];
-const code = [take(/const ABBREVIATIONS = .*;/), take(/function sentences\(text\) \{[\s\S]*?\n\}/),
-              take(/function finished\(text\) \{[\s\S]*?\n\}/), "return { sentences, finished };"].join("\n");
-const { sentences, finished } = new Function(code)();
-console.log(JSON.stringify(JSON.parse(fs.readFileSync(0, "utf8")).map((text) => [finished(text), sentences(finished(text))])));
-"""
-        texts = [text for text, _ in self.ENDINGS] + [
-            "Hello there. How are you? Fine!", BOM + "One.\n\n  Two…\tThree. Four",
-            "Dr. Smith paid $3.50 for version 2.0. Then he left", "J. K. Lee wrote it, e.g. in May. Yes",
-            '"Stop!" she said. "Go." (Really.) 3 times', "It works. it really does", "We met at 5 p.m. Then we left",
-            "... !!! Hello. :)", "No mark here " + BOM, "Shopping list:\n- eggs\n- milk\n- bread\n"]
-        done = subprocess.run(["node", "-e", harness, str(worker)], input=json.dumps(texts), capture_output=True, text=True,
-                              encoding="utf-8", check=True)
-        for text, (ended, parts) in zip(texts, json.loads(done.stdout)):
-            self.assertEqual((ended, parts), (finished(text), sentences(finished(text))), text)
 
     def test_shorter_pieces(self):
         self.assertEqual(shorter("first, second; third: fourth — fifth"), ["first,", "second;", "third:", "fourth —", "fifth"])

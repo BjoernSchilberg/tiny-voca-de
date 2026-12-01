@@ -11,6 +11,9 @@ runs/
 *.flac
 .env
 ops/
-web/public/assets/
-web/.wrangler/
 node_modules/
+
+# tiny-voca-de
+!voice-design/references/*.wav
+voice-design/probe-out/
+eval-audio/

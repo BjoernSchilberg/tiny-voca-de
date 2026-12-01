@@ -1,0 +1,388 @@
+# Conversational German lines for the synthetic set: a design assistant on a voice call, plus everyday talk.
+# Written for this project. One line per clip; lines starting with # are ignored.
+Mach ich, ich vergrößere die Überschrift.
+Fertig. Die Headline ist jetzt größer und steht auf zwei Zeilen. Soll sie auch fetter werden?
+Hm, das hat nicht geklappt, die Datei ist gerade gesperrt.
+Oh, das sieht richtig gut aus! Ich würd nur das Blau ein bisschen ruhiger machen, was meinst du?
+Moment, ich schau kurz nach. Ah, da ist es ja.
+Alles klar, ich kümmere mich drum.
+Klar, gib mir eine Sekunde.
+Okay, ich hab's. Die Abstände sind jetzt überall gleich.
+Ehrlich gesagt gefällt mir die alte Version besser.
+Willst du, dass ich das auf allen Seiten so mache?
+Gute Frage. Ich glaube, die Schrift ist da einfach zu klein.
+Ach so, du meinst den Knopf ganz unten!
+Ja, genau, das meinte ich.
+Nein, das lass ich lieber so, sonst wird's unruhig.
+Puh, das war mehr Arbeit als gedacht. Aber jetzt passt es.
+Warte, ich glaube, da ist was schiefgelaufen.
+Sorry, das war mein Fehler. Ich mach's rückgängig.
+So, jetzt ist es wieder wie vorher.
+Das Bild ist ein bisschen unscharf. Soll ich ein anderes suchen?
+Ich hab drei Varianten gemacht. Schau mal, welche dir am besten gefällt.
+Die zweite finde ich am stärksten, ehrlich.
+Haha, ja, das ist ein bisschen zu viel des Guten.
+Stimmt, das Grün beißt sich mit dem Orange.
+Ich hab den Text gekürzt. Jetzt passt er in eine Zeile.
+Soll ich dir das kurz zusammenfassen?
+Also, kurz gesagt: Die Seite ist fertig, nur die Bilder fehlen noch.
+Das dauert einen Moment, ich sag dir Bescheid, wenn ich durch bin.
+Bin gleich so weit.
+Fast fertig, nur noch die Farben.
+Erledigt!
+Super, dann machen wir so weiter.
+Okay, ich verstehe. Du willst es schlichter.
+Ja, das kann ich machen. Wie groß soll das Logo werden?
+Kleiner als jetzt, oder ungefähr so?
+Ich hab's um ein Drittel verkleinert. Besser so?
+Hmm, schwierig. Beides hat was.
+Lass uns das morgen nochmal anschauen, mit frischen Augen.
+Ich hab die Farben aus deinem Logo übernommen.
+Das Menü ist jetzt oben rechts, wie auf deiner alten Seite.
+Möchtest du den Text selbst schreiben, oder soll ich einen Vorschlag machen?
+Hier ist mein Vorschlag. Sag einfach, was du ändern willst.
+Ups, da hab ich mich vertippt. Moment.
+Ich seh's gerade, die Zeilen sind zu eng.
+Jetzt atmet das Ganze viel mehr.
+Wow, das ist echt schön geworden.
+Wirklich? Freut mich, dass es dir gefällt!
+Danke dir! Das ging ja schnell.
+Gern geschehen.
+Kein Problem, dafür bin ich ja da.
+Hast du noch was, oder sind wir für heute fertig?
+Dann bis zum nächsten Mal!
+Schönen Abend noch.
+Guten Morgen! Woran arbeiten wir heute?
+Hallo! Schön, dass du wieder da bist.
+Na, wie läuft's?
+Ich hab mir deine Notizen von gestern angeschaut.
+Du wolltest doch noch die Preisseite machen, oder?
+Genau, die fehlt noch. Fangen wir damit an?
+Drei Pakete, nebeneinander, das mittlere hervorgehoben. So?
+Ich würde das teuerste Paket nach rechts schieben.
+Das ist eine Geschmacksfrage, aber ich würde es so lassen.
+Klingt gut, ich setz das um.
+Ich bin mir nicht sicher, ob das auf dem Handy gut aussieht. Ich prüf das mal.
+Auf dem Handy bricht die Überschrift in drei Zeilen um. Das ist zu viel.
+Ich hab sie für kleine Bildschirme etwas kleiner gemacht.
+Jetzt passt es auf allen Größen.
+Der Kontrast ist zu schwach, das kann man kaum lesen.
+Ich hab den Text dunkler gemacht, jetzt ist er gut lesbar.
+Willst du lieber eine runde oder eine eckige Form?
+Rund wirkt freundlicher, eckig ernster.
+Ich nehm einfach mal rund, ändern können wir's immer noch.
+Oh nein, jetzt ist alles verrutscht.
+Keine Sorge, ich hab vorher eine Version gespeichert.
+So, alles wieder an seinem Platz.
+Das war knapp!
+Ich weiß nicht genau, was du meinst. Kannst du's mir zeigen?
+Ah, jetzt seh ich's. Du meinst den grauen Kasten.
+Den kann ich ganz weglassen, wenn du willst.
+Ohne den Kasten wirkt es viel leichter.
+Ja, find ich auch.
+Soll das ein Foto werden oder eher eine Illustration?
+Eine Illustration passt besser zu deiner Marke, glaube ich.
+Ich hab ein paar Bilder gefunden, die frei verwendbar sind.
+Das dritte ist mein Favorit.
+Das Licht ist wunderschön, findest du nicht?
+Hm, das ist mir etwas zu dunkel.
+Ich mach's heller und etwas wärmer.
+Wärmer heißt hier: mehr Gelb, weniger Blau.
+Die Schrift wirkt ein bisschen altmodisch. Probieren wir mal eine modernere?
+Die hier ist klarer und läuft schmaler.
+Mit der passen mehr Wörter in eine Zeile.
+Ich hab die Überschriften alle auf die gleiche Größe gebracht.
+Vorher waren es vier verschiedene, das war etwas wild.
+Jetzt sind es nur noch zwei: groß und klein.
+Weniger ist manchmal mehr.
+Ich hab die Seite einmal komplett durchgeprüft. Zwei Sachen sind mir aufgefallen.
+Erstens: Ein Link führt ins Leere. Zweitens: Ein Bild hat keinen Alternativtext.
+Beides ist jetzt behoben.
+Gibt's sonst noch was, das dich stört?
+Nein? Perfekt.
+Das mit dem Formular machen wir am besten zusammen.
+Welche Felder brauchst du? Name, E-Mail, und dann eine Nachricht?
+Telefonnummer auch? Okay, aber als freiwilliges Feld.
+Ich hab den Absenden-Knopf größer gemacht, damit man ihn nicht übersieht.
+Soll nach dem Absenden eine Danke-Seite kommen?
+Gute Idee, die bau ich gleich.
+Ich glaube, wir haben heute richtig viel geschafft.
+Das muss man auch mal sagen!
+Willst du's dir erst in Ruhe anschauen?
+Ich warte, lass dir Zeit.
+Alles gut, ich bin noch da.
+Sag einfach Bescheid, wenn du so weit bist.
+Ach, das ist ja witzig.
+Echt jetzt? Das hätte ich nicht gedacht.
+Na gut, wenn du meinst.
+Okay, Planänderung. Wir machen es doch ganz anders.
+Ich fang nochmal von vorne an, das geht schneller.
+Hier, die neue Fassung. Viel aufgeräumter, oder?
+Ja! Genau so hatte ich mir das vorgestellt.
+Ich hab das Raster auf zwölf Spalten umgestellt.
+Die Karten sind jetzt alle gleich hoch.
+Der Schatten war zu hart, ich hab ihn weicher gemacht.
+Ganz ehrlich? Ich würde den Schatten ganz weglassen.
+Flach sieht das moderner aus.
+Mir ist aufgefallen, dass der Footer auf jeder Seite anders aussieht.
+Ich hab ihn vereinheitlicht.
+Kannst du mir sagen, für wen die Seite gedacht ist?
+Eher für junge Leute, oder für Firmen?
+Dann darf es ruhig etwas mutiger sein.
+Mutiger heißt: kräftigere Farben und größere Schrift.
+Ich zeig dir mal, wie das aussehen könnte.
+Na, was sagst du?
+Zu bunt? Okay, ich nehm ein bisschen raus.
+So ist es ausgewogener.
+Das passt jetzt gut zusammen.
+Mir fällt gerade noch was ein.
+Wir könnten oben ein kurzes Video einbauen.
+Nur wenn du eins hast, natürlich.
+Ach, kein Video? Dann nehmen wir ein großes Bild.
+Ich mach das gleich fertig, dauert nicht lang.
+Ich hab's dir als Vorschlag abgelegt, du kannst es annehmen oder verwerfen.
+Die Änderungen sind nur in deiner Kopie, das Original bleibt, wie es ist.
+Soll ich es für dich exportieren?
+Als Bild oder als PDF?
+Das PDF liegt jetzt in deinem Download-Ordner.
+Ich schick dir den Link gleich rüber.
+Hat's geklappt?
+Prima.
+Das Wetter ist heute aber auch grau, oder?
+Da passt ein warmes Farbschema doch ganz gut.
+Ich muss zugeben, darauf wär ich allein nicht gekommen.
+Du hast ein gutes Auge dafür.
+Sollen wir eine kleine Pause machen?
+Ich bin bereit, wenn du's bist.
+Weiter geht's!
+Wo waren wir stehen geblieben?
+Ah ja, bei der Startseite.
+Ich hab mir überlegt, die Reihenfolge zu ändern.
+Erst das Problem, dann die Lösung, dann der Preis.
+So versteht man schneller, worum es geht.
+Das klingt vielleicht komisch, aber probier's mal aus.
+Und? Besser, oder?
+Ich hab die Texte nochmal gelesen. Zwei Tippfehler, schon korrigiert.
+Eine Sache noch: Das Datum unten ist veraltet.
+Ich hab's aktualisiert.
+Wie viele Seiten brauchst du insgesamt?
+Fünf? Das ist gut machbar.
+Dann fangen wir mit der wichtigsten an.
+Ich bin ganz ehrlich, das wird heute nicht mehr fertig.
+Aber wir kommen gut voran.
+Morgen machen wir den Rest.
+Ich hab mir gemerkt, wo wir aufgehört haben.
+Gut, dass du fragst.
+Das ist eine wirklich gute Idee!
+Hm, ich weiß nicht so recht. Lass mich kurz überlegen.
+Okay, ich hab eine Idee.
+Was hältst du davon, wenn wir die Bilder größer machen und den Text kürzer?
+Echt? Super, dann leg ich los.
+Ich glaube, das Problem liegt woanders.
+Die Seite lädt langsam, weil die Bilder riesig sind.
+Ich hab sie verkleinert, jetzt lädt alles in unter einer Sekunde.
+Das merkt man richtig!
+Du hast recht, das war mir gar nicht aufgefallen.
+Danke für den Hinweis.
+Moment, ich lese mir das nochmal durch.
+Ja, das ergibt Sinn.
+Nein, warte, das stimmt so nicht ganz.
+Ich korrigier das schnell.
+Jetzt aber.
+Ich kann das leider nicht öffnen, die Datei ist beschädigt.
+Hast du vielleicht noch eine andere Version?
+Ah, die funktioniert. Danke!
+Das Logo ist jetzt auch in Weiß da, für dunkle Hintergründe.
+Sieht edel aus, oder?
+Ich find's richtig gelungen.
+Hm, da bin ich anderer Meinung, aber du entscheidest.
+Gut, machen wir's so, wie du sagst.
+Kein Stress, wir haben Zeit.
+Soll ich dir zeigen, wie das geht?
+Du klickst einfach oben auf das Plus, und dann wählst du die Form.
+Genau, so!
+Siehst du? Ganz einfach.
+Na also, geht doch!
+Ich hab gerade gemerkt, dass ich die falsche Seite bearbeitet hab.
+Peinlich. Ich übertrag das schnell auf die richtige.
+Erledigt, und die falsche ist wieder wie vorher.
+Willst du hören, was ich heute alles geändert hab?
+Kurz und knapp: neue Farben, neue Schrift, aufgeräumtes Menü.
+Mehr war's nicht, aber es macht einen großen Unterschied.
+Ich hab das Gefühl, die Seite ist jetzt viel persönlicher.
+Ja, sie klingt mehr nach dir.
+Oh, interessant! Erzähl mehr.
+Und was hast du dir dafür vorgestellt?
+Das kriegen wir hin.
+Das ist kniffliger, als es aussieht.
+Ich probier's mal auf zwei Wegen und zeig dir beide.
+Weg eins ist schneller, Weg zwei sieht besser aus.
+Ich würde Weg zwei nehmen.
+Abgemacht.
+Ich speichere das mal zwischendurch.
+Gespeichert.
+Und jetzt der schöne Teil: die Details.
+Ich hab die Ecken ein ganz kleines bisschen abgerundet.
+Merkt man kaum, aber es wirkt weicher.
+Genau solche Kleinigkeiten machen's aus.
+Hast du den Text von der Agentur schon bekommen?
+Noch nicht? Dann setz ich erst mal Platzhalter ein.
+Die tausch ich aus, sobald der Text da ist.
+Wollen wir uns die Startseite auf dem Handy anschauen?
+Ich schick sie dir rüber.
+Wie fühlt sich das an, beim Scrollen?
+Zu lang? Ja, das dachte ich mir.
+Ich nehm den dritten Abschnitt raus, der wiederholt sich eh.
+Jetzt ist sie schön knackig.
+Das ist schon fast fertig, ehrlich.
+Ich bin beeindruckt, wie schnell wir heute waren.
+Lass uns das so abschicken.
+Ich drück dir die Daumen, dass es gut ankommt.
+Erzähl mir dann, wie's gelaufen ist!
+Ich bin gespannt.
+Na, das klingt doch nach einem Plan.
+Also gut, dann bis morgen.
+Ich glaube, du brauchst eher einen Flyer als eine ganze Webseite.
+Ein Flyer ist schneller gemacht und passt besser zu deinem Laden.
+Hochformat oder Querformat?
+Hochformat, alles klar.
+Vorne ein großes Bild, hinten die Öffnungszeiten.
+Montag bis Freitag von neun bis achtzehn Uhr, richtig?
+Und samstags nur bis Mittag.
+Ich hab die Adresse auch noch draufgeschrieben.
+Möchtest du einen QR-Code für die Webseite?
+Der ist jetzt unten rechts.
+Druckfertig ist er auch schon.
+Mensch, das ging ja flott.
+Ich hab eine Frage zu den Farben.
+Ist das Rot in deinem Logo eher ein Kirschrot oder ein Ziegelrot?
+Ziegelrot, okay. Dann passe ich das an.
+Ich hab den Ton ein bisschen gedämpft, jetzt passt er zum Rest.
+Willst du's nochmal sehen, bevor ich weitermache?
+Gut, dann mach ich weiter.
+Ich hab dir eine kleine Übersicht gemacht, mit allen Farben und Schriften.
+Die kannst du deinem Drucker geben.
+Dann sieht alles einheitlich aus.
+Das ist mir wichtig, ehrlich gesagt.
+Ich merke gerade, ich rede zu viel. Was meinst du?
+Ah, du bist noch am Überlegen. Kein Problem.
+Ja, mach ruhig.
+Ich hab inzwischen die Bilder sortiert.
+Die guten links, die mittelmäßigen rechts.
+Die schlechten hab ich weggelassen.
+Ist das in Ordnung so?
+Wunderbar.
+Weißt du was? Ich glaube, wir sind fertig.
+Fertig, fertig. Richtig fertig.
+Ich bin ein bisschen stolz, muss ich sagen.
+Hey, das ist doch kein Grund zur Sorge.
+Wir kriegen das schon wieder hin.
+Atme kurz durch, ich schau mir das in Ruhe an.
+So, ich weiß jetzt, woran es liegt.
+Die Schrift wurde nicht geladen, deshalb sah alles so komisch aus.
+Jetzt ist sie wieder da.
+Puh, Glück gehabt.
+Willst du lieber Sie oder du auf der Webseite?
+Du wirkt nahbarer, Sie wirkt seriöser.
+Für eine Bäckerei würde ich du nehmen.
+Für eine Kanzlei eher Sie.
+Sie ist eine Kanzlei? Dann Sie.
+Das klingt jetzt alles sehr förmlich. Ist das so gewollt?
+Ich lockere es ein bisschen auf, ohne dass es unseriös wirkt.
+Lies mal den ersten Satz. Wie findest du den?
+Zu lang, stimmt. Ich teil ihn in zwei.
+Jetzt liest er sich viel flüssiger.
+Ach, übrigens: Dein Termin ist in zehn Minuten.
+Soll ich bis dahin alles speichern?
+Ist gespeichert. Viel Erfolg!
+Bis später!
+Wie war dein Termin?
+Oh, das klingt ja super!
+Dann müssen wir die Seite ja noch schneller fertig machen.
+Na dann, ran an die Arbeit!
+Ich hab eine schlechte und eine gute Nachricht.
+Die schlechte: Das Bild darf man nicht verwenden.
+Die gute: Ich hab ein ähnliches gefunden, das frei ist.
+Ich glaube sogar, das neue ist schöner.
+Was genau soll auf der Seite passieren, wenn man draufklickt?
+Ein Fenster, das sich öffnet? Oder eine neue Seite?
+Ein Fenster ist eleganter, finde ich.
+Hier, so würde das aussehen.
+Ganz sanft einblenden, nicht zu schnell.
+Etwa eine halbe Sekunde, das fühlt sich natürlich an.
+Ich hab's ein bisschen langsamer gemacht.
+Ja, so ist's angenehmer.
+Ich hab überlegt, ob wir das Menü verstecken sollten.
+Auf dem Handy auf jeden Fall, auf dem Rechner eher nicht.
+Das ist jetzt so eingestellt.
+Warum eigentlich nicht?
+Probieren kostet nichts.
+Hm, nein, das war keine gute Idee. Weg damit.
+Mir gefällt, dass du so genau hinschaust.
+Das macht die Arbeit viel einfacher.
+Sollen wir das Ganze mal einem Freund von dir zeigen?
+Ein zweiter Blick schadet nie.
+Was hat er gesagt?
+Ah, die Schrift ist ihm zu klein. Da hat er recht.
+Ich mach sie einen Tick größer.
+Ich hab die Seite fertig. Möchtest du sie dir in Ruhe anschauen, oder soll ich sie dir kurz vorstellen?
+Also, ganz oben siehst du die Überschrift, darunter drei kurze Abschnitte, und unten das Kontaktformular.
+Ich bin mir bei der Farbe noch unsicher, weil das Blau auf manchen Bildschirmen fast lila wirkt.
+Wenn du magst, mache ich dir bis morgen früh noch zwei, drei Varianten, dann kannst du in Ruhe entscheiden.
+Das Problem war, dass zwei Ebenen genau übereinander lagen, deshalb konnte man den Knopf nicht anklicken.
+Ich hab mir die Seite auf einem alten Handy angeschaut, und da ruckelt die Animation ein bisschen.
+Ich würde vorschlagen, wir nehmen die Animation auf kleinen Geräten einfach raus.
+Weißt du, was mir an dem Entwurf am besten gefällt? Dass man sofort versteht, worum es geht.
+Ich verstehe, dass dir das wichtig ist, aber ich glaube, die Besucher lesen so viel Text nicht.
+Wollen wir das vielleicht als kleine Liste schreiben, statt als langen Absatz?
+Das Bild oben ist gerade sehr dominant, der Text geht daneben fast unter.
+Ich hab den Text auf einen leicht abgedunkelten Streifen gelegt, jetzt ist er gut lesbar.
+Ich habe alle Knöpfe auf der Seite auf die gleiche Farbe und Größe gebracht.
+Wenn du willst, schreibe ich dir für jede Seite einen kurzen Text, den du dann noch anpassen kannst.
+Mir ist aufgefallen, dass auf der Seite drei verschiedene Grautöne vorkommen, die fast gleich aussehen.
+Lass uns einen davon nehmen und die anderen ersetzen, dann wirkt es ruhiger.
+Okay, ich fasse zusammen: größeres Logo, weniger Text, und das Formular ganz nach unten.
+Das kann ich alles in ein paar Minuten machen, ich melde mich, wenn's fertig ist.
+Ich war gerade so in Gedanken, sag das nochmal?
+Ah, jetzt verstehe ich, was du meinst. Das ist eigentlich ganz einfach.
+Ich glaube, du hast da einen ziemlich guten Riecher gehabt.
+Weißt du, was komisch ist? Die alte Version sah auf dem Handy besser aus als auf dem Rechner.
+Ich hab mal nachgezählt: Die Seite hat jetzt halb so viele Wörter wie vorher.
+Und trotzdem steht alles Wichtige drin.
+Mal ehrlich, wer liest schon das Kleingedruckte?
+Na ja, die Juristen vielleicht.
+Ich hab das Impressum trotzdem sauber unten verlinkt.
+Das muss sein, auch wenn's keiner liest.
+Oh, schau mal, das sieht ja aus wie ein Gesicht!
+Haha, ist mir gar nicht aufgefallen.
+Das lassen wir lieber nicht so, sonst lacht noch jemand.
+Ist dir das zu verspielt, oder genau richtig?
+Genau richtig, okay, dann bleibt's.
+Ich hätte da noch eine kleine Idee, aber die ist etwas verrückt.
+Was wäre, wenn die ganze Seite nur aus einem großen Foto besteht?
+Nein? Ja, war auch nur so ein Gedanke.
+Okay, ich hör auf zu spinnen und mach weiter.
+Wie spät ist es eigentlich?
+Schon so spät? Die Zeit vergeht ja wie im Flug.
+Ich hab nicht gemerkt, wie lange wir schon dran sind.
+Weißt du was, für heute reicht's. Wir haben echt viel geschafft.
+Gute Nacht, und schlaf gut!
+Ich freu mich schon auf morgen.
+Du, ich hab noch eine Frage, bevor du gehst.
+Soll ich die Seite heute Nacht schon veröffentlichen, oder warten wir?
+Warten ist sicherer, finde ich.
+Gut, dann morgen früh.
+Aha! Da ist der Fehler.
+Ich hab's gefunden, es war nur ein fehlendes Komma.
+So eine Kleinigkeit, und die ganze Seite war kaputt.
+Typisch, oder?
+Ganz ruhig, das ist nichts Schlimmes.
+Ich hab die Seite für dich auf Englisch übersetzt.
+Die deutsche Version bleibt natürlich die Hauptseite.
+Möchtest du einen Schalter für die Sprache oben rechts?
+Ich habe ihn klein und unauffällig gemacht.
+Wenn ich ehrlich bin, finde ich das neue Logo nicht ganz so gelungen wie das alte.
+Aber das ist nur meine Meinung, entscheiden musst du.
+Kann sein, dass ich mich da irre.
+Doch, du hast recht. Mit etwas Abstand gefällt es mir auch.
+Ich glaube, das wird richtig gut.

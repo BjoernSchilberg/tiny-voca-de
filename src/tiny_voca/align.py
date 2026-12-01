@@ -1,3 +1,4 @@
+# Changed for tiny-voca-de: the German front end's aligner fallbacks. Original: tiny-voca by n4ze3m (Apache-2.0).
 """Offline phoneme-level forced alignment. Annotation time only.
 
 A pretrained multilingual phoneme recogniser (wav2vec 2.0 fine-tuned with CTC on
@@ -44,6 +45,10 @@ PAUSING = (",", ".", "?", "!", ";", ":", "—", "…")
 # Every inventory phone is a label of the recogniser (checked when it loads);
 # only the unknown-phone token needs a stand-in.
 ALIGNER_LABEL_FALLBACK = {UNK: "<unk>"}
+from .text import frontend as _frontend_name
+if _frontend_name() == "de":
+    from .text_de import inventory as _de_inventory
+    ALIGNER_LABEL_FALLBACK.update((_de_inventory() or {}).get("aligner_fallback", {}))
 
 
 @dataclass(frozen=True)

@@ -1,6 +1,9 @@
+# Changed for tiny-voca-de: vocabulary size from the active phoneme table (English or German). Original: tiny-voca by n4ze3m (Apache-2.0).
 from dataclasses import asdict, dataclass
 import hashlib
 import json
+
+from .text import SYMBOLS as _SYMBOLS
 
 CHECKPOINT_FORMAT = 4  # 2-3: byte tokens + learned aligner (rejected explicitly).
 ANNOTATION_VERSION = 3
@@ -21,7 +24,7 @@ class Config:
     f0_max: float = 600.0
     speakers: tuple[str, ...] = ("F2", "M2")
     # Phoneme tokens from tiny_voca.text.SYMBOLS (front-end version 3).
-    vocab_size: int = 76
+    vocab_size: int = len(_SYMBOLS)  # 76 for English; the German inventory size under TINY_VOCA_FRONTEND=de
     # Text encoder and frame-level transformer.
     channels: int = 192
     heads: int = 4
